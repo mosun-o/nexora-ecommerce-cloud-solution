@@ -1,0 +1,31 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowRekognitionImageAnalysis",
+			"Effect": "Allow",
+			"Action": [
+				"rekognition:DetectLabels",
+				"rekognition:DetectModerationLabels"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "AllowReadingUploadedImages",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject"
+			],
+			"Resource": "arn:aws:s3:::nexora-media-intake-mosun-o/uploads/*"
+		},
+		{
+			"Sid": "AllowWritingImageAnalysisResults",
+			"Effect": "Allow",
+			"Action": [
+				"dynamodb:PutItem",
+				"dynamodb:UpdateItem"
+			],
+			"Resource": "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/NexoraCommerceDB"
+		}
+	]
+}

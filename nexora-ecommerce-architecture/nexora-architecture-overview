@@ -1,0 +1,33 @@
+            [ Nexora Ecommerce Cloud Solution ]
+        (S3 private bucket + CloudFront/OAC)
+                      │
+                      ▼
+          ┌─────────────────────────┐
+          │    Amazon API Gateway   │
+          │  POST /orders           │
+          │  GET  /upload-url       │
+          └───────────┬─────────────┘
+         ┌────────────┴─────────────┐
+         ▼                          ▼
+ ┌───────────────────┐   ┌───────────────────────┐
+ │ GetPresignedUrl   │   │  OrderIngestionLambda │
+ │ Lambda            │   │  (validate + save     │
+ └─────────┬─────────┘   │   PENDING)            │
+           │ PUT         └───────────┬───────────┘
+           ▼                         ▼
+ ┌───────────────────┐   ┌───────────────────────┐
+ │ Intake S3 Bucket  │   │ SNS: OrderFanoutEvents│
+ └─────────┬─────────┘   └───────────┬───────────┘
+           │ S3 event        ┌───────┼────────────┐
+           ▼                 ▼       ▼            ▼
+ ┌───────────────────┐  Fulfillment Analytics Notification ──► DLQ
+ │ ProcessImageLambda│    Queue      Queue      Queue
+ │ + Rekognition     │      │          │          │
+ └─────────┬─────────┘      ▼          ▼          ▼
+           │             Worker λ   Worker λ   Worker λ
+           ▼                 │          │          │
+ ┌─────────────────────────────────────────────────────┐
+ │       DynamoDB: NexoracommerceDB (PK / SK)          │
+ └─────────────────────────────────────────────────────┘
+
+ Secrets Manager / SSM  ──►  read at runtime by Lambdas

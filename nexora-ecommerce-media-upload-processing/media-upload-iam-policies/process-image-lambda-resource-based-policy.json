@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "834863651662_event_permissions_from_nexora-media-intake-mosun-o_for_ProcessImageLambda",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "s3.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:us-east-1:834863651662:function:ProcessImageLambda",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "834863651662"
+        },
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:s3:::nexora-media-intake-mosun-o"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowFulfillmentToUpdateOrders",
+			"Effect": "Allow",
+			"Action": [
+				"dynamodb:UpdateItem"
+			],
+			"Resource": "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/NexoraCommerceDB"
+		}
+	]

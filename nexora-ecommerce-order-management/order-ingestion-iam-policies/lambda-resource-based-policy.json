@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "00f4dcde-3e7f-5fcf-881e-f10ddc2c1ad3",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "apigateway.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:us-east-1:834863651662:function:OrderIngestionLambda",
+      "Condition": {
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:execute-api:us-east-1:<ACCOUNT_ID:API_ARN/*/POST/orders"
+        }
+      }
+    }
+  ]
+}

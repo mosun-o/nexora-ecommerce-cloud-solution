@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "d00b577c-880a-535e-aa20-91fc2ed5648f",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "apigateway.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:us-east-1:834863651662:function:GeneratePresignedURLLambda",
+      "Condition": {
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:execute-api:us-east-1:<ACCOUNT_ID:API_ARN>/*/POST/upload-url"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowReadingNexoraUploadedImages",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject"
+			],
+			"Resource": "arn:aws:s3:::nexora-media-intake-mosun-o/uploads/*"
+		},
+		{
+			"Sid": "AllowRekognitionImageAnalysis",
+			"Effect": "Allow",
+			"Action": [
+				"rekognition:DetectModerationLabels",
+				"rekognition:DetectLabels"
+			],
+			"Resource": "*"
+		}
+	]
+}

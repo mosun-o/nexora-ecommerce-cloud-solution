@@ -1,0 +1,281 @@
+
+/* =========================================
+   NEXORA COMMERCE - MAIN STYLESHEET
+   ========================================= */
+
+/* 1. Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. CSS Variables */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #0f172a;
+
+    --background-color: #f1f5f9;
+    --card-background: #ffffff;
+
+    --text-color: #334155;
+    --muted-color: #64748b;
+
+    --border-color: #e2e8f0;
+
+    --success-color: #15803d;
+    --error-color: #dc2626;
+
+    --border-radius: 10px;
+}
+
+/* 3. Body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. Header */
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 1rem;
+    color: #dbeafe;
+}
+
+/* 5. Main Container */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    flex: 1;
+}
+
+/* 6. Sections / Cards */
+section {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: var(--border-radius);
+
+    border: 1px solid var(--border-color);
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+    align-self: start;
+}
+
+section h2 {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+section > p {
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* 7. Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--secondary-color);
+}
+
+/* 8. Input Fields */
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    font-size: 0.95rem;
+    color: var(--text-color);
+
+    background-color: #ffffff;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* File Input */
+input[type="file"] {
+    cursor: pointer;
+    padding: 10px;
+    background-color: #f8fafc;
+}
+
+/* 9. Buttons */
+button {
+    width: 100%;
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: var(--primary-color);
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Button Hover */
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Button Active */
+button:active {
+    transform: translateY(0);
+}
+
+/* Keyboard Accessibility */
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* 10. Response Messages */
+#orderResponse,
+#uploadResponse {
+    margin-top: 20px;
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Keep Empty Response Areas Hidden */
+#orderResponse:empty,
+#uploadResponse:empty {
+    display: none;
+}
+
+/* Success Messages */
+.success {
+    background-color: #dcfce7;
+    color: var(--success-color);
+    border: 1px solid #bbf7d0;
+}
+
+/* Error Messages */
+.error {
+    background-color: #fee2e2;
+    color: var(--error-color);
+    border: 1px solid #fecaca;
+}
+
+/* 11. Footer */
+footer {
+    background-color: var(--secondary-color);
+    color: #cbd5e1;
+
+    text-align: center;
+    padding: 20px;
+
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* 12. Responsive Design */
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    main {
+        grid-template-columns: 1fr;
+        width: 90%;
+        margin: 25px auto;
+        gap: 22px;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    section {
+        padding: 25px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 1.2rem;
+    }
+
+    .form-group input,
+    button {
+        font-size: 0.9rem;
+    }
+}
