@@ -23,7 +23,7 @@ To verify that the configured credentials could successfully authenticate with A
 
 `aws sts get-caller-identity`. This returned my authenticated AWS account and IAM identity, confirming that the CLI was correctly configured.
 
-![CLIConfig](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/aws-cli-authenticated-identity.png)
+![CLIConfig](aws-cli-authenticated-identity.png)
 
 
 **Submitting a Test Order Through Amazon API Gateway**
@@ -42,7 +42,7 @@ Amazon API Gateway received the HTTP POST request and invoked the integrated `Or
 
 **Initial order status: PENDING**
 
-![APIGatewayTestOrder](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/valid-order-submission-test.png)
+![APIGatewayTestOrder](valid-order-submission-test.png)
 
 
 **Validating Order Ingestion and Event Publication**
@@ -61,7 +61,7 @@ The function performed the following operations:
 
 *I inspected the Lambda execution logs in Amazon CloudWatch to verify that the order was successfully saved and the SNS event was published. The execution logs confirmed successful order ingestion and event publication*
 
-![OrderingestionLambdaProcessing](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/order-ingestion-lamba-valid-order-execution.png)
+![OrderingestionLambdaProcessing](order-ingestion-lamba-valid-order-execution.png)
 
 
 **Verifying Order Persistence in Amazon DynamoDB**
@@ -69,7 +69,7 @@ The function performed the following operations:
 I inspected the NexoraCommerceDB table to confirm that the submitted order was successfully persisted. The order was stored using the configured partition key and sort key structure.
 
 
-![DynamoDBOrderRecordORD-24D679D0B1FC](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-24D679D0B1FC-dynamodb-record.png)
+![DynamoDBOrderRecordORD-24D679D0B1FC](ORD-24D679D0B1FC-dynamodb-record.png)
 
 **Validating Downstream Fulfillment Processing**
 
@@ -83,7 +83,7 @@ The execution logs confirmed: `Order ORD-24D679D0B1FC moved to PROCESSING`
 
 *This validated the integration between Amazon SNS, Amazon SQS, `FulfillmentWorkerLambda`, and `NexoraCommerceDB`*
 
-![FulfillmentWorkerLambaOrderProcessing](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-24D679D0B1FC-fulfillment-worker-lambda-execution.png)
+![FulfillmentWorkerLambaOrderProcessing](ORD-24D679D0B1FC-fulfillment-worker-lambda-execution.png)
 
 
 **Validating Analytics Processing**
@@ -92,9 +92,9 @@ The order event was also delivered to `NexoraAnalyticsQueue` through the SNS sub
 
 *This confirmed that the analytics worker successfully consumed the order event and persisted the relevant information independently of the fulfillment workflow*
 
-![AnalyticsWorkerLambdaProcessing](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-24D679D0B1FC-analytics-worker-lambda-execution.png)
+![AnalyticsWorkerLambdaProcessing](ORD-24D679D0B1FC-analytics-worker-lambda-execution.png)
 
-![AnalyticsTableOrderRecord](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-24D679D0B1FC-analytics-table-record.png)
+![AnalyticsTableOrderRecord](ORD-24D679D0B1FC-analytics-table-record.png)
 
 
 **Validating Notification Processing**
@@ -105,7 +105,7 @@ The logs confirmed that the order notification event was processed, including th
 
 *This validated the independent notification-processing branch of the event-driven architecture*
 
-![NotificationLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-24D679D0B1FC-notification-worker-lambda-execution.png)
+![NotificationLambda](ORD-24D679D0B1FC-notification-worker-lambda-execution.png)
 
 
 #### Operational Outcome
@@ -123,7 +123,7 @@ The test also confirmed that:
 The independent downstream processing workflows operated through their respective SQS queues
 
 
-### Fulfillment Queue Failure Simulation, Dead-Letter Handling and Message Redrive**
+### Fulfillment Queue Failure Simulation, Dead-Letter Handling and Message Redrive
 
 After validating successful downstream processing, I conducted a failure simulation on the fulfillment workflow to test the architecture's resilience and message recovery capabilities.
 
@@ -147,19 +147,19 @@ To test the failure-handling mechanism, I temporarily modified the Python handle
 
 I deployed the modified function to force every invocation to fail before executing the normal fulfillment processing logic.
 
-![FulfillmentWorkerLambdaSimulatedFailure](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-worker-lambda-simulated-failure.png)
+![FulfillmentWorkerLambdaSimulatedFailure](fulfillment-worker-lambda-simulated-failure.png)
 
 
 After deploying the temporary failure code, I submitted a new test order through the Nexora Commerce API Gateway endpoint using a `POST /orders` request. The test order generated the following order ID: **ORD-F195D94B2E42**
 
-![FailureTestOrder](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/failure-test-api-order-submission-ORD-F195D94B2E42.png)
+![FailureTestOrder](failure-test-api-order-submission-ORD-F195D94B2E42.png)
 
 
 `OrderIngestionLambda` successfully received and validated the order, stored the order record in the `NexoraCommerceDB` DynamoDB table, and published the order event to the `NexoraOrderEvents` SNS topic.
 
 *The order event was subsequently delivered to the subscribed fulfillment SQS queue for asynchronous processing*
 
-!["ORD-F195D94B2E42](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-F195D94B2E42-orderingestion-lambda-execution.png)
+!["ORD-F195D94B2E42](ORD-F195D94B2E42-orderingestion-lambda-execution.png)
 
 **Lambda Invocation Failures and SQS Message Retries**
 
@@ -168,7 +168,7 @@ When `FulfillmentWorkerLambda` received the order event from `NexoraFulfillmentQ
 *Because the Lambda invocation failed, the message was not successfully processed and acknowledged. Amazon SQS made the message available for subsequent delivery after the configured visibility timeout. The repeated unsuccessful processing attempts continued until the message exceeded the maximum receive count configured in the source queue's redrive policy.*
 
 
-![FulfillmentLambdaError](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-worker-lambda-error-retries.png)
+![FulfillmentLambdaError](fulfillment-worker-lambda-error-retries.png)
 
 
 **Automatic Message Isolation in the Fulfillment DLQ**
@@ -179,7 +179,7 @@ I accessed the fulfillment DLQ and inspected the received message to verify that
 
 *This demonstrated that the configured SQS redrive policy prevented the repeatedly failing message from remaining indefinitely in the source queue and preserved the failed event for investigation and subsequent recovery*
 
-![FulfillmentDLQMessage](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-dlq-message.png)
+![FulfillmentDLQMessage](fulfillment-dlq-message.png)
 
 
 **CloudWatch Alarm Activation and Email Notifications**
@@ -192,19 +192,19 @@ During the failure simulation, two CloudWatch alarms entered the ALARM state:
 | `Nexora-Fulfillment-DLQ-Alarm` | Detected that one or more messages had accumulated in NexoraFulfillmentDLQ | 
 
 
-![CloudWatchDashboardFulfillmentError](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-managementorder-management-backend-testing-and-validation/cloudwatch-dashboard-fulfillment-dlq-queue-error.png)
+![CloudWatchDashboardFulfillmentError](cloudwatch-dashboard-fulfillment-dlq-queue-error.png)
 
 
-![CloudWatchDashboardFulfillmentErrorWidget](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-lamba-function-error-widget.png)
+![CloudWatchDashboardFulfillmentErrorWidget](fulfillment-lamba-function-error-widget.png)
 
 
 Both alarms triggered email notifications through the configured Nexora Alerts SNS notification workflow. The notifications confirmed that the monitoring and alerting configuration detected both the application-level processing failure and the accumulation of unsuccessful messages in the DLQ.
 
 *These alerts demonstrated that CloudWatch could identify operational issues and notify the configured recipient without requiring continuous manual inspection of Lambda execution logs or SQS queues*
 
-![FulfillmentErrorEmailAlert](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-worker-lambda-error-email-alert.png)
+![FulfillmentErrorEmailAlert](fulfillment-worker-lambda-error-email-alert.png)
 
-![FulfillmentDLQErrorEmailAlert](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-worker-lambda-dlq-email-alert.png)
+![FulfillmentDLQErrorEmailAlert](fulfillment-worker-lambda-dlq-email-alert.png)
 
 
 **Restoring Fulfillment Processing and Initiating DLQ Redrive**
@@ -215,7 +215,7 @@ I deployed the restored function to ensure that the worker was available to proc
 
 *The redrive task completed successfully, with 100% of the messages processed by the redrive operation. The failed order event was returned to the source fulfillment queue for reprocessing*
 
-![FulfillmentDLQRedrive](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/fulfillment-dlq-redrive.png)
+![FulfillmentDLQRedrive](fulfillment-dlq-redrive.png)
 
 **Successful Message Reprocessing**
 
@@ -225,14 +225,14 @@ The Lambda execution logs confirmed that the fulfillment worker completed the pr
 
 **Order ID: ORD-F195D94B2E42**
 
-![FulfillmentOrderReprocessed](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-F195D94B2E42-fulfillment-worker-lambda-reprocessed.png)
+![FulfillmentOrderReprocessed](ORD-F195D94B2E42-fulfillment-worker-lambda-reprocessed.png)
 
 
 I also verified the **ORD-F195D94B2E42** record in the `NexoraCommerceDB` DynamoDB table
 
 *The existing order record was successfully updated by the fulfillment worker, confirming that the recovered event had been processed and the order status had changed from `PENDING` to `PROCESSING`*
 
-![DynamodbOrderRecord](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/ORD-F195D94B2E42-dynamodb-record.png)
+![DynamodbOrderRecord](ORD-F195D94B2E42-dynamodb-record.png)
 
 
 **Post-Redrive CloudWatch Monitoring and Alarm Recovery**
@@ -241,7 +241,7 @@ After the DLQ redrive operation and successful message reprocessing, I revisited
 
 *The dashboard confirmed that the fulfillment workflow had recovered from the simulated failure and that the associated monitoring alarms had returned to their normal operational states*
 
-![CloudWatchOKstate](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/cloudwatch-dashbord-OK-state-post-redrive.png)
+![CloudWatchOKstate](cloudwatch-dashbord-OK-state-post-redrive.png)
 
 #### Operational Outcome
 
