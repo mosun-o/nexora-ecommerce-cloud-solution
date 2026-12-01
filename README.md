@@ -57,7 +57,7 @@ My responsibilities included:
 
 I designed the architecture around two primary application workflows: **Order Ingestion and Processing** and **Product Media Upload and Inspection**. Both workflows use a shared frontend application and a centralized API Gateway REST API, while maintaining independent backend processing paths. The architecture combines synchronous API request handling with asynchronous event-driven processing to separate customer-facing operations from downstream application workloads
 
-![Nexora-Ecommerce-Architecture](nexora-ecommerce-cloud-solution/nexora-ecommerce-architecture/nexora-ecommerce-architecture.drawio.png)
+![Nexora-Ecommerce-Architecture](nexora-ecommerce-architecture/nexora-ecommerce-architecture.drawio.png)
 
 
 ## Architecture and Data Flow
@@ -75,7 +75,7 @@ I selected Amazon SNS and Amazon SQS to implement a publish-subscribe messaging 
 
 This architecture separates order ingestion from downstream processing, supports independent workload execution, and improves failure isolation across the order management infrastructure.
 
-Detailed implementation and service provisioning: [nexora-ecommerce-order-management](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/README.md)
+Detailed implementation and service provisioning: [nexora-ecommerce-order-management](nexora-ecommerce-order-management/README.md)
 
 
 ## Nexora Product Media Upload and Inspection Workflow
@@ -86,7 +86,7 @@ I implemented a presigned URL upload mechanism to allow the frontend to upload i
 
 This workflow introduces automated media inspection while maintaining separation between file uploads and downstream image processing.
 
-Detailed implementation and service provisioning: [nexora-ecommerce-media-upload-processing](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/README.md)
+Detailed implementation and service provisioning: [nexora-ecommerce-media-upload-processing](nexora-ecommerce-media-upload-processing/README.md)
 
 
 
@@ -111,7 +111,7 @@ Amazon S3 (Frontend Hosting) → Amazon CloudFront (OAC) → User Browser
 
 User Browser → Amazon API Gateway (`NexoraCommerceAPI`) → Appropriate AWS Lambda Function
 
-Detailed implementation and service provisioning: [nexora-ecommerce-frontend-backend-implementation](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/README.md)
+Detailed implementation and service provisioning: [nexora-ecommerce-frontend-backend-implementation](nexora-ecommerce-frontend-backend-integration/README.md)
 
 
 ## Nexora Commerce CloudWatch Monitoring, Logging and Operational Visibility
@@ -120,7 +120,7 @@ I integrated Amazon CloudWatch into the Nexora Commerce architecture to provide 
 
 This implementation provides an operational foundation for troubleshooting application failures, investigating service execution, monitoring asynchronous workflows, and identifying issues that could affect order processing and media inspection.
 
-Detailed implementation and service provisioning: [nexora-ecommerce-cloudwatch](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/README.md)
+Detailed implementation and service provisioning: [nexora-ecommerce-cloudwatch](nexora-ecommerce-cloudwatch/README.md)
 
 
 ## AWS Services and Their Roles in the Solution
@@ -151,21 +151,21 @@ The testing activities and their corresponding implementation evidence are docum
 
 Validated the connectivity between the customer-facing frontend application and the AWS backend services. Testing covered order submission, presigned URL generation, direct image uploads to Amazon S3, and the initiation of the image inspection and moderation workflow.
 
-Detailed Testing Documentation: [frontend-backend-integration-testing-and-validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/README.md)
+Detailed Testing Documentation: [frontend-backend-integration-testing-and-validation](nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/README.md)
 
 
 - **Order Management Backend Testing and Validation**
 
 Conducted backend testing of the order management workflow to validate order ingestion, DynamoDB persistence, SNS event publication, SQS message distribution, and downstream Lambda processing. I also simulated message-processing failures to validate Dead-Letter Queue (DLQ) handling and message redrive operations.
 
-Detailed Testing Documentation: [order-management-backend-testing-and-validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation/README.md)
+Detailed Testing Documentation: [order-management-backend-testing-and-validation](nexora-ecommerce-order-management/order-management-backend-testing-and-validation/README.md)
 
 
 - **Media Upload Processing Backend Testing and Validation**
 
 Validated the backend media-processing workflow, including S3 event triggering, automated image inspection, label detection, and content moderation using Amazon Rekognition. I also tested image uploads that produced moderation findings to verify that flagged images were correctly identified and their inspection results recorded.
 
-Detailed Testing Documentation: [media-upload-processing-backend-testing-and-validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/README.md)
+Detailed Testing Documentation: [media-upload-processing-backend-testing-and-validation](nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/README.md)
 
 
 ## Challenges Encountered and Technical Resolutions
@@ -174,11 +174,11 @@ The challenges encountered during the development and integration of Nexora Comm
 
 *Detailed technical investigations, corrective actions, and validation results are documented here:*
 
-[frontend-backend-integration-challenges-and-troubleshooting](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/README.md)
+[frontend-backend-integration-challenges-and-troubleshooting](nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/README.md)
 
-[media-upload-processing-challenges-and-troubleshooting](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/challenges-and-troubleshooting/README.md)
+[media-upload-processing-challenges-and-troubleshooting](nexora-ecommerce-media-upload-processing/challenges-and-troubleshooting/README.md)
 
-[order-management-challenges-and-troubleshooting](/nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/challenges-and-troubleshooting/README.md)
+[order-management-challenges-and-troubleshooting](nexora-ecommerce-order-management/challenges-and-troubleshooting/README.md)
 
 
 | **Challenge** | **Technical area** | **Resolution** | 
