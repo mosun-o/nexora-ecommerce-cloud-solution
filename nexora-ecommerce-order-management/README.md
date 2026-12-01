@@ -120,11 +120,11 @@ The allowed origin identifies the CloudFront-hosted frontend application. The al
 
 
 
-![Nexora Ecommerce API GAteway](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/api-gateway/nexora-ecommerce-api.png)
+![Nexora Ecommerce API GAteway](api-gateway/nexora-ecommerce-api.png)
 
-![API-GATEWAY-POST-METHOD](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/api-gateway/api-gateway-post-method.png)
+![API-GATEWAY-POST-METHOD](api-gateway/api-gateway-post-method.png)
 
-![API-GATEWAY-POST-OPTION-METHOD](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/api-gateway/api-gateway-post-option-methods.png)
+![API-GATEWAY-POST-OPTION-METHOD](api-gateway/api-gateway-post-option-methods.png)
 
 
 **API Deployment and Stage Configuration**
@@ -132,7 +132,7 @@ The allowed origin identifies the CloudFront-hosted frontend application. The al
 After configuring the `/orders resource`, POST and OPTIONS methods, Lambda integration, and CORS responses, I deployed the REST API to the `dev` stage.
 
 
-![API-GATEWAY-STAGES](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/api-gateway/api-gateway-stages.png)
+![API-GATEWAY-STAGES](api-gateway/api-gateway-stages.png)
 
 
 **How the Integration Works**: 
@@ -157,9 +157,9 @@ After configuring the `/orders resource`, POST and OPTIONS methods, Lambda integ
 
 **Lambda Resource-Based Policy**: this authorizes API Gateway to invoke `OrderIngestionLambda`
 
-[Lambda Resource-Based Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/lambda-resource-based-policy.json)
+[Lambda Resource-Based Policy](order-ingestion-iam-policies/lambda-resource-based-policy.json)
 
-![OrderIngestionLambdaAPIGatewayTrigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/order-ingestion-lamba-api-gateway-trigger.png)
+![OrderIngestionLambdaAPIGatewayTrigger](order-ingestion-lambda-functions/order-ingestion-lamba-api-gateway-trigger.png)
 
 
 ### Deploying and Configuring the Nexora Database Using Amazon DynamoDB
@@ -198,9 +198,9 @@ The two tables serve different purposes:
 | created_at | Timestamp | 
 
 
-![Nexora DynamoDB Ecommerce Table](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/dynamodb-tables/nexora-ecommerce-dynamodb-table.png)
+![Nexora DynamoDB Ecommerce Table](dynamodb-tables/nexora-ecommerce-dynamodb-table.png)
 
-![Nexora DynamoDB Ecommerce Table Entries](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/dynamodb-tables/nexora-ecommerce-dynamodb-table-entries.png)
+![Nexora DynamoDB Ecommerce Table Entries](dynamodb-tables/nexora-ecommerce-dynamodb-table-entries.png)
 
 **Analytics Table Configuration**
 
@@ -214,9 +214,9 @@ The two tables serve different purposes:
 | Capacity mode | On-demand | 
 
 
-![Nexora DynamoDB Analytics Table](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/dynamodb-tables/nexora-ecommerce-dynamodb-analytics-table.png)
+![Nexora DynamoDB Analytics Table](dynamodb-tables/nexora-ecommerce-dynamodb-analytics-table.png)
 
-![Nexora DynamoDB Analytics Table Entries](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/dynamodb-tables/nexora-ecommerce-dynamodb-analytics-table-entries.png)
+![Nexora DynamoDB Analytics Table Entries](dynamodb-tables/nexora-ecommerce-dynamodb-analytics-table-entries.png)
 
 
 **Application Integration**
@@ -233,7 +233,7 @@ The `AnalyticsWorkerLambda` independently writes order-related analytics records
 
 It uses the DynamoDB `PutItem` operation to persist the order record in `NexoraCommerceDB`, using ORDER#{order_id} as the partition key and DETAILS as the sort key. After successfully storing the order, it publishes the corresponding event to the NexoraOrderEvents SNS topic for downstream processing.
 
-[OrderIngestionLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/order-ingestion-sns-dynamodb-lambda.py)
+[OrderIngestionLambda](order-ingestion-lambda-functions/order-ingestion-sns-dynamodb-lambda.py)
 
 
 **Deploying and Configuring the `OrderIngestionLambda` Function**
@@ -251,7 +251,7 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | Architecture | x86_64 | 
 | Execution role | `NexoraOrderIngestionRole` |
 
-![OrderIngestionLambdaOverview](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/order-ingestion-lambda-function-overview.png)
+![OrderIngestionLambdaOverview](order-ingestion-lambda-functions/order-ingestion-lambda-function-overview.png)
 
 
 **Configuring Environment Variables:**
@@ -264,15 +264,15 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | SNS_TOPIC_ARN | arn:aws:sns:us-east-1:<ACCOUNT_ID>:NexoraOrderEvents | 
 | ENVIRONMENT | `dev` | 
 
-![OrderIngestionLambdaEnvironmentVariable](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/order-ingestion-lambda-environment-variables.png)
+![OrderIngestionLambdaEnvironmentVariable](order-ingestion-lambda-functions/order-ingestion-lambda-environment-variables.png)
 
 **IAM Execution Role and Policies**
 
 `NexoraOrderIngestionRole` is the IAM execution role assigned to `OrderIngestionLambda`. AWS Lambda assumes this role when the function executes, providing it with the permissions required to write order records to the `NexoraCommerceDB` DynamoDB table and publish order events to the `NexoraOrderEvents` SNS topic.
 
-![NexoraOrderIngestionRole](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-roles/nexora-order-ingestion-role.png)
+![NexoraOrderIngestionRole](order-ingestion-iam-roles/nexora-order-ingestion-role.png)
 
-![NexoraOrderIngestionPermission](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/order-ingestion-lambda-function-permissions.png)
+![NexoraOrderIngestionPermission](order-ingestion-lambda-functions/order-ingestion-lambda-function-permissions.png)
 
 *The role has the following policies:*
 
@@ -280,10 +280,10 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 `NexoraOrderIngestionDynamoDBPolicy` (customer managed): Grants `dynamodb:PutItem` permission on the NexoraCommerceDB table, allowing the function to persist newly generated order records.
 
-[NexoraOrderIngestionDynamoDBPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/order-ingestion-dynamodb-policy.json)
+[NexoraOrderIngestionDynamoDBPolicy](order-ingestion-iam-policies/order-ingestion-dynamodb-policy.json)
 
 `NexoraOrderIngestionSNSPolicy` (customer managed): Grants `sns:Publish` permission on the NexoraOrderEvents topic, allowing the function to publish order events after successful database writes.
-[NexoraOrderIngestionSNSPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/order-ingestion-sns-policy.json)
+[NexoraOrderIngestionSNSPolicy](order-ingestion-iam-policies/order-ingestion-sns-policy.json)
 
 
 
@@ -291,7 +291,7 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 I provisioned Amazon Simple Notification Service (SNS) as the publish/subscribe messaging layer for Nexora's order ingestion architecture. I selected SNS to distribute order events to multiple downstream processing services without requiring `OrderIngestionLambda` to communicate with each consumer individually. This reduces direct application dependencies and supports independent processing across the fulfillment, analytics, and notification workflows.
 
-![Nexora SNS Topic](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-topic/nexora-ecommerce-sns.png)
+![Nexora SNS Topic](sns-topic/nexora-ecommerce-sns.png)
 
 *SNS Topic Configuration*
 
@@ -323,7 +323,7 @@ The Lambda execution role, `NexoraOrderIngestionRole`, has the required `sns:Pub
 
 This policy is attached to the `NexoraOrderEvents` SNS topic and defines which IAM principals are authorized to access the topic and perform specified actions, such as publishing messages. I configured the policy to grant the `NexoraOrderIngestionRole` permission to publish to the topic, providing resource-level access control and restricting publishing to the authorized Lambda execution role
 
-[SNSTopicAccessPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-topic/sns-topic-access-policy.json)
+[SNSTopicAccessPolicy](sns-topic/sns-topic-access-policy.json)
 
 
 ### Deploying and Configuring SQS for Downstream Order Processing
@@ -351,11 +351,11 @@ Each queue is connected to its respective Lambda worker through an SQS event sou
 | Receive message wait time | 20 seconds |
 | Maximum message size | Default | 
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-fulfillment-queue.png)
+![screenshots](sqs-queues/nexora-fulfillment-queue.png)
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-analytics-queue.png)
+![screenshots](sqs-queues/nexora-analytics-queue.png)
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-notification-queue.png)
+![screenshots](sqs-queues/nexora-notification-queue.png)
 
 
 **Lambda Function:**  `FulfillmentWorkerLambda`
@@ -364,7 +364,7 @@ Each queue is connected to its respective Lambda worker through an SQS event sou
 
 The function changes the order status from `PENDING` to `PROCESSING` and records execution details in Amazon CloudWatch Logs
 
-[FulfillmentWorkerLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/fulfillment-worker-lambda.py)
+[FulfillmentWorkerLambda](order-ingestion-lambda-functions/fulfillment-worker-lambda.py)
 
 
 **Deploying and Configuring the `FulfillmentWorkerLambda` Function**
@@ -383,10 +383,10 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | Execution role | `NexoraFulfillmentRole` |
 
 
-![FulfillmentWorkerLambdaOverview](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/fulfillment-worker-lambda-function-overview.png)
+![FulfillmentWorkerLambdaOverview](order-ingestion-lambda-functions/fulfillment-worker-lambda-function-overview.png)
 
 
-![FulfillmentWorkerLambdaSQSTrigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/fulfillment-worker-lambda-sqs-trigger.png)
+![FulfillmentWorkerLambdaSQSTrigger](order-ingestion-lambda-functions/fulfillment-worker-lambda-sqs-trigger.png)
 
 
 **Configuring Environment Variables:**
@@ -399,7 +399,7 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | ----- | ----- | 
 | TABLE_NAME | NexoraCommerceDB |
 
-![FulfillmentWorkerLambdaEnvironmentVariables](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/fulfillment-worker-lambda-environment-variables.png)
+![FulfillmentWorkerLambdaEnvironmentVariables](order-ingestion-lambda-functions/fulfillment-worker-lambda-environment-variables.png)
 
 
 
@@ -407,9 +407,9 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 `NexoraFulfillmentRole` is the IAM execution role assigned to `FulfillmentWorkerLambda`. AWS Lambda assumes this role when the function executes, providing it with the permissions required to consume messages from `NexoraFulfillmentQueue` and update existing order records in the `NexoraCommerceDB` DynamoDB table.
 
-![NexoraFulfillmentRole](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-roles/nexora-fulfillment-role.png)
+![NexoraFulfillmentRole](order-ingestion-iam-roles/nexora-fulfillment-role.png)
 
-![FulfillmentWorkerLambdaPermissions](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/fulfillment-worker-lambda-function-permissions.png)
+![FulfillmentWorkerLambdaPermissions](order-ingestion-lambda-functions/fulfillment-worker-lambda-function-permissions.png)
 
 *The role has the following policies:*
 
@@ -417,15 +417,15 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 `NexoraFulfillmentDynamoDBPolicy` (customer managed): Provides DynamoDB permissions required for the fulfillment workflow to access and update order records in NexoraCommerceDB.
 
-[NexoraFulfillmentDynamoDBPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/fulfillment-dynamodb-policy.json)
+[NexoraFulfillmentDynamoDBPolicy](order-ingestion-iam-policies/fulfillment-dynamodb-policy.json)
 
 `NexoraFulfillmentDynamoDBInlinePolicy` (inline): Grants the specific `dynamodb:UpdateItem` permission required to update order processing statuses.
 
-[NexoraFulfillmentDynamoDBInlinePolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/fulfillment-dynamodb-update-inline-policy.json)
+[NexoraFulfillmentDynamoDBInlinePolicy](order-ingestion-iam-policies/fulfillment-dynamodb-update-inline-policy.json)
 
 `NexoraFulfillmentSQSPolicy` (customer managed): Grants the SQS permissions required for the Lambda function to receive, process, and delete messages from NexoraFulfillmentQueue.
 
-[NexoraFulfillmentSQSPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/fulfillment-sqs-policy.json)
+[NexoraFulfillmentSQSPolicy](order-ingestion-iam-policies/fulfillment-sqs-policy.json)
 
 
 **Lambda Function**: `AnalyticsWorkerLambda`
@@ -434,7 +434,7 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 The function organizes analytics records using a date-based partition key (ANALYTICS#{YYYY-MM-DD}) and an order-based sort key (ORDER#{order_id}). This keeps analytics records separate from the operational order records stored in NexoraCommerceDB.
 
-[AnalyticsWorkerLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/analytics-worker-lambda.py)
+[AnalyticsWorkerLambda](order-ingestion-lambda-functions/analytics-worker-lambda.py)
 
 
 **Deploying and Configuring the `AnalyticsWorkerLambda` Function**
@@ -452,10 +452,10 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | Architecture | x86_64 | 
 | Execution role | `NexoraAnalyticsRole` |
 
-![AnalyticsWorkerLambdaOverview](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/analytics-worker-lambda-function-overview.png)
+![AnalyticsWorkerLambdaOverview](order-ingestion-lambda-functions/analytics-worker-lambda-function-overview.png)
 
 
-![AnalyticsWorkerLambdaSQSTrigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/analytics-worker-lambda-sqs-trigger.png)
+![AnalyticsWorkerLambdaSQSTrigger](order-ingestion-lambda-functions/analytics-worker-lambda-sqs-trigger.png)
 
 **Configuring Environment Variables:**
 
@@ -467,16 +467,16 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | ----- | ----- | 
 | TABLE_NAME | NexoraAnalytics |
 
-![AnalyticsWorkerLambdaEnvironmentVariable](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/analytics-worker-lamba-environment-variables.png)
+![AnalyticsWorkerLambdaEnvironmentVariable](order-ingestion-lambda-functions/analytics-worker-lamba-environment-variables.png)
 
 
 **IAM Execution Role and Policies**
 
 `NexoraAnalyticsRole` is the IAM execution role assigned to `AnalyticsWorkerLambda`. Lambda assumes this role when the function executes, providing it with the permissions required to consume messages from `NexoraAnalyticsQueue` and write analytics records to the `NexoraAnalytics` DynamoDB table.
 
-![NexoraAnalyticsRole](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-roles/nexora-analytics-role.png)
+![NexoraAnalyticsRole](order-ingestion-iam-roles/nexora-analytics-role.png)
 
-![NexoraAnalyticsRolePermissions](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/analytics-worker-lambda-function-permissions.png)
+![NexoraAnalyticsRolePermissions](order-ingestion-lambda-functions/analytics-worker-lambda-function-permissions.png)
 
 *The role has the following policies:*
 
@@ -484,22 +484,22 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 `NexoraAnalyticsDynamoDBPolicy` (customer managed): Grants the DynamoDB permissions required to write analytics records to the NexoraAnalytics table.
 
-[NexoraAnalyticsDynamoDBPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/analytics-dynamodb-policy.json)
+[NexoraAnalyticsDynamoDBPolicy](order-ingestion-iam-policies/analytics-dynamodb-policy.json)
 
 `NexoraAnalyticsDynamoDBWritePolicy` (inline): Provides the specific `dynamodb:PutItem` permission for creating analytics records.
 
-[NexoraAnalyticsDynamoDBWritePolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/analytics-dynamodb-write-inline-policy.json)
+[NexoraAnalyticsDynamoDBWritePolicy](order-ingestion-iam-policies/analytics-dynamodb-write-inline-policy.json)
 
 `NexoraAnalyticsSQSPolicy` (customer managed): Grants the SQS permissions required for the function to receive, process, and delete messages from NexoraAnalyticsQueue.
 
-[NexoraAnalyticsSQSPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/analytics-sqs-policy.json)
+[NexoraAnalyticsSQSPolicy](order-ingestion-iam-policies/analytics-sqs-policy.json)
 
 
 **Lambda Function:** `NotificationWorkerLambda`
 
 `NotificationWorkerLambda` consumes order events from `NexoraNotificationQueue` through its SQS event source mapping. It extracts relevant order and customer information from each message and records processing details in Amazon CloudWatch Logs.
 
-[NotificationWorkerLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/notification-worker-lambda.py)
+[NotificationWorkerLambda](order-ingestion-lambda-functions/notification-worker-lambda.py)
 
 
 **Deploying and Configuring the `NotificationWorkerLambda` Function**
@@ -517,17 +517,17 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 | Architecture | x86_64 | 
 | Execution role | `NexoraNotificationRole` |
 
-![NotificationWorkerLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/notification-worker-lambda-function-overview.png)
+![NotificationWorkerLambda](order-ingestion-lambda-functions/notification-worker-lambda-function-overview.png)
 
-![NotificationWorkerLambdaSQSTrigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/notification-worker-lambda-sqs-trigger.png)
+![NotificationWorkerLambdaSQSTrigger](order-ingestion-lambda-functions/notification-worker-lambda-sqs-trigger.png)
 
 **IAM Execution Role and Policies**
 
 `NexoraNotificationRole` is the IAM execution role assigned to `NotificationWorkerLambda`. Lambda assumes this role when the function executes, providing it with the permissions required to consume messages from `NexoraNotificationQueue` and publish execution logs to Amazon CloudWatch Logs.
 
-![NexoraNotificationRole](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-roles/nexora-notification-role.png)
+![NexoraNotificationRole](order-ingestion-iam-roles/nexora-notification-role.png)
 
-![NexoraNotificationRolePermission](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-lambda-functions/notification-worker-lambda-function-permission.png)
+![NexoraNotificationRolePermission](order-ingestion-lambda-functions/notification-worker-lambda-function-permission.png)
 
 *The role has the following policies attached:*
 
@@ -535,7 +535,7 @@ AWS Lambda -> Functions -> Create function -> Author from scratch
 
 `NexoraNotificationSQSPolicy` (customer managed): Grants the Lambda function the necessary SQS permissions to consume messages from `NexoraNotificationQueue`, including receiving, deleting and retrieving message attributes.
 
-[NexoraNotificationSQSPolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-ingestion-iam-policies/notification-sqs-policy.json)
+[NexoraNotificationSQSPolicy](order-ingestion-iam-policies/notification-sqs-policy.json)
 
 
 ##### SQS Queue Resource-Based Access Policies
@@ -544,22 +544,22 @@ I configured a resource-based access policy on each SQS queue to authorize Amazo
 
 The policies grant the `sns.amazonaws.com` service principal permission to perform `sqs:SendMessage.` I also scoped this permission using the aws:SourceArn condition, restricting message delivery to the `NexoraOrderEvents` SNS topic. This prevents unrelated SNS topics from sending messages to the processing queues.
 
-[AnalyticsQueuePolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-analytics-queue-policy.json)
+[AnalyticsQueuePolicy](sqs-queues/nexora-analytics-queue-policy.json)
 
-[FulfillmentQueuePolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-fulfillment-queue-policy.json)
+[FulfillmentQueuePolicy](sqs-queues/nexora-fulfillment-queue-policy.json)
 
-[NotificationQueuePolicy](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/nexora-notification-queue-policy.json)
+[NotificationQueuePolicy](sqs-queues/nexora-notification-queue-policy.json)
 
 
 ##### Configuring SQS Event Source Mappings for Lambda Workers
 
 I integrated each SQS processing queue with its corresponding Lambda worker using AWS Lambda event source mappings. This configuration enables Lambda to poll the associated queues, retrieve available messages in batches, and invoke the worker functions for asynchronous event processing
 
-![EventSourceMapping](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/analytics-sqs-trigger-event-source-mapping.png)
+![EventSourceMapping](sqs-queues/analytics-sqs-trigger-event-source-mapping.png)
 
-![EventSourceMapping](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/fulfillment-sqs-trigger-event-source-mapping.png)
+![EventSourceMapping](sqs-queues/fulfillment-sqs-trigger-event-source-mapping.png)
 
-![EventSourceMapping](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sqs-queues/notification-sqs-trigger-event-source-mapping.png)
+![EventSourceMapping](sqs-queues/notification-sqs-trigger-event-source-mapping.png)
 
 
 ##### Configuring the SQS Dead-Letter Queue and Redrive Policies
@@ -593,11 +593,11 @@ Each DLQ stores messages that reach the configured maximum receive count, allowi
 
 *The same configuration was applied to the other two DLQs: NexoraAnalyticsDLQ and NexoraNotificationDLQ*
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-queues/nexora-analytics-dlq-queue.png)
+![nexora-analytics-dlq-queue](sqs-queues/nexora-analytics-dlq-queue.png)
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-queues/nexora-fulfillment-dlq-queue.png)
+![nexora-fulfillment-dlq-queue](sqs-queues/nexora-fulfillment-dlq-queue.png)
 
-![screenshots](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-queues/nexora-notification-dlq-queue.png)
+![nexora-notification-dlq-queue](sqs-queues/nexora-notification-dlq-queue.png)
 
 **Source Queue Redrive Policy Configuration**
 
