@@ -28,14 +28,13 @@ The JavaScript application communicates with the AWS backend through the followi
 | **API Gateway Endpoint** | **Backend Lambda Function** | **Purpose** | 
 | ------ | ------ | ------ | 
 | `POST /orders` | `OrderIngestionLambda` | Receives customer order details for validation, DynamoDB storage and SNS event publication |
-
 | `POST /upload-url` | `GeneratePresignedURLLambda` | Generates a temporary presigned S3 URL that allows the frontend to upload images directly to the media intake bucket | 
 
 
 The frontend does not directly invoke the backend Lambda functions. Instead, API Gateway provides the HTTP interface through which customer requests are received and routed to the appropriate Lambda function.
 
 
-![Nexora-Ecommerce-Frontend-Application-Interface](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-cloudfront/nexora-ecommerce-cloudfront-frontpage.png)
+![Nexora-Ecommerce-Frontend-Application-Interface](frontend-cloudfront/nexora-ecommerce-cloudfront-frontpage.png)
 
 **Frontend and Backend Data Flow:**
 
@@ -87,7 +86,7 @@ The frontend response confirms that the initial order ingestion request was acce
 The frontend confirms successful file upload separately from the subsequent image inspection process.
 
 
-[Frontend JavaScript Source Code](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/app.js)
+[Frontend JavaScript Source Code](app.js)
 
 
 
@@ -116,7 +115,7 @@ I connected the HTML elements to the JavaScript application through their respec
 - Response elements for displaying success and error messages
 
 
-[Frontend HTML Source Code](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/index.html)
+[Frontend HTML Source Code](index.html)
 
 
 
@@ -130,7 +129,7 @@ I used CSS to maintain consistent spacing, alignment, typography, colors and com
 
 I maintained the stylesheet separately from the HTML structure and JavaScript application logic, allowing the presentation layer to be modified without changing the underlying application functionality.
 
-[Frontend CSS Source Code](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/styles.css)
+[Frontend CSS Source Code](styles.css)
 
 
 ### Provisioning and Configuring the Frontend Amazon S3 Bucket
@@ -173,7 +172,7 @@ The uploaded objects included:
 
 - `app.js`: Implements the frontend application logic and communication with the AWS backend.
 
-![Frontend-S3-Bucket-Objects](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-s3-bucket/nexora-ecommerce-frontend-s3-bucket.png)
+![Frontend-S3-Bucket-Objects](frontend-s3-bucket/nexora-ecommerce-frontend-s3-bucket.png)
 
 
 **Bucket Security and Access Control**
@@ -202,7 +201,7 @@ The main policy configuration:
 
 This restriction ensures that the designated CloudFront distribution is authorized to retrieve frontend objects without granting direct public access to the S3 bucket.
 
-[S3-Bucket-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-s3-bucket/nexora-frontend-s3-bucket-policy.json)
+[S3-Bucket-Policy](frontend-s3-bucket/nexora-frontend-s3-bucket-policy.json)
 
 
 ### Provisioning and Configuring Amazon CloudFront
@@ -252,9 +251,9 @@ I associated the OAC with the frontend S3 origin and updated the S3 bucket polic
 
 I also configured the CloudFront Viewer Protocol Policy to **Redirect HTTP to HTTPS**. This ensures that customers accessing the frontend through an HTTP request are redirected to the HTTPS version of the application.
 
-![CloudFront-Distribution-OAC-Settings](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-cloudfront/nexora-cloudfront-oac-settings.png)
+![CloudFront-Distribution-OAC-Settings](frontend-cloudfront/nexora-cloudfront-oac-settings.png)
 
-![CloudFront-Distribution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-cloudfront/nexora-ecommerce-frontend-cloudfront.png)
+![CloudFront-Distribution](frontend-cloudfront/nexora-ecommerce-frontend-cloudfront.png)
 
 **CloudFront and S3 Integration**
 
@@ -284,7 +283,7 @@ I performed end-to-end frontend integration testing to validate the communicatio
 The objective was to verify that frontend requests were correctly routed to the backend APIs, the appropriate Lambda functions were invoked, and the downstream AWS services processed and persisted the submitted data as expected.
 
 
-[frontend-backend-integration-testing-and-validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/README.md)
+[frontend-backend-integration-testing-and-validation](frontend-backend-integration-testing-and-validation/README.md)
 
 
 
