@@ -44,9 +44,9 @@ I submitted upload requests to the `/upload-url` API endpoint using cURL. Each r
 
 I performed separate requests for JPEG and PNG images to verify that the Lambda function correctly handled both supported image formats
 
-![ImageJPGTestUploadandPresignedURL](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/media-upload-jpg-test-image.png)
+![ImageJPGTestUploadandPresignedURL](media-upload-jpg-test-image.png)
 
-![ImagePNGTestUploadandPresignedURL](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/media-upload-png-test-image.png)
+![ImagePNGTestUploadandPresignedURL](media-upload-png-test-image.png)
 
 
 **Presigned URL Generation Testing**
@@ -57,10 +57,10 @@ After receiving each API request, API Gateway invoked `GeneratePresignedURLLambd
 
 *This confirmed that the API integration and presigned URL generation mechanism were functioning correctly. It also confirmed that the architecture could dynamically generate temporary upload authorization for supported image formats before allowing the client to upload images directly to Amazon S3.*
 
-![GeneratePresignedURLJPGLambdaExecution](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/generatepresignedurl-lambda-execution.png)
+![GeneratePresignedURLJPGLambdaExecution](generatepresignedurl-lambda-execution.png)
 
 
-![GeneratePresignedURLPNGLambdaExecution](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/generate-presignedurl-png-lambda-execution.png)
+![GeneratePresignedURLPNGLambdaExecution](generate-presignedurl-png-lambda-execution.png)
 
 
 **Amazon S3 Image Upload Validation**
@@ -81,10 +81,10 @@ The uploads used HTTP PUT requests with the corresponding image content types
 
 *Both image formats were successfully transferred to Amazon S3 using their respective presigned URLs. This validated the direct client-to-S3 upload mechanism and confirmed that the uploaded objects were available for downstream processing*
 
-![S3JPGImageUpload](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/jpg-s3-image-successful-upload.png)
+![S3JPGImageUpload](jpg-s3-image-successful-upload.png)
 
 
-![S3PNGImageUpload](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/png-s3-image-successful-upload.png)
+![S3PNGImageUpload](png-s3-image-successful-upload.png)
 
 
 **Automatic Image Processing and Inspection**
@@ -98,9 +98,9 @@ The Lambda function performed two image inspection operations using Amazon Rekog
 
 *The function evaluated the moderation findings against the configured moderation threshold and determined the inspection outcome*
 
-![ProcessImageLambdaJPGS3Trigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/processimage-lambda-jpeg-execution.png)
+![ProcessImageLambdaJPGS3Trigger](processimage-lambda-jpeg-execution.png)
 
-![ProcessImageLambdaPNGS3Trigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/processimage-lambda-png-execution.png)
+![ProcessImageLambdaPNGS3Trigger](processimage-lambda-png-execution.png)
 
 
 Both uploaded images automatically triggered `ProcessImageLambda` function. Amazon Rekognition successfully inspected the images, and the processing logic classified both as APPROVED.
@@ -118,10 +118,10 @@ I checked the records associated with the uploaded JPEG and PNG objects to verif
 *This also provided a record of the uploaded images and their moderation outcomes for subsequent application-level processing and operational tracking*
 
 
-![DynamodbJPGImageRecord](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/dynamodb-approved-jpg-image-record.png)
+![DynamodbJPGImageRecord](dynamodb-approved-jpg-image-record.png)
 
 
-![DynamodbPNGImageRecord](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/dynamodb-approved-png-image-record.png)
+![DynamodbPNGImageRecord](dynamodb-approved-png-image-record.png)
 
 
 **Image Content Moderation and Flagging Validation**
@@ -131,7 +131,7 @@ I conducted an additional moderation test to validate that the image-processing 
 *This test verified that the moderation functionality was not simply accepting every successfully uploaded image*
 
 
-![ImageModerationTestUploadandPresignedURL](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/moderation-jpeg-test-image.png)
+![ImageModerationTestUploadandPresignedURL](moderation-jpeg-test-image.png)
 
 
 **Moderation test image and presigned URL generation**
@@ -139,13 +139,13 @@ I conducted an additional moderation test to validate that the image-processing 
 
 After `GeneratePresignedURLLambda` generated the presigned PUT URL, I uploaded the test image to the configured S3 bucket.
 
-![ModerationPresignedURLLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/generate-presignedurl-moderation-image-lambda-execution.png)
+![ModerationPresignedURLLambda](generate-presignedurl-moderation-image-lambda-execution.png)
 
 **Moderation image successfully uploaded to S3**
 
 The successful S3 upload automatically triggered `ProcessImageLambda`, which invoked Amazon Rekognition to inspect the image and identify moderation labels.
 
-![S3ModerationImageUpload](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/moderation-s3-image-successful-upload.png)
+![S3ModerationImageUpload](moderation-s3-image-successful-upload.png)
 
 
 The Lambda function evaluated the moderation findings against the configured moderation threshold and assigned the appropriate processing status.
@@ -154,7 +154,7 @@ The Lambda function evaluated the moderation findings against the configured mod
 
 The moderation test successfully demonstrated that the architecture could identify potentially inappropriate image content and assign a FLAGGED status based on the configured moderation logic.
 
-![ModerationProcessImageInspection](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/processimage-lambda-moderation-image-flagged.png)
+![ModerationProcessImageInspection](processimage-lambda-moderation-image-flagged.png)
 
 
 **DynamoDB flagged image inspection record**
@@ -163,7 +163,7 @@ The inspection result was also successfully persisted in DynamoDB, providing a r
 
 This validated the content moderation component of the media upload pipeline and demonstrated that successful file uploads did not automatically translate into image approval.
 
-![DynamoDBImageFlaggedRecord](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/dynamodb-flagged-moderation-image-record.png)
+![DynamoDBImageFlaggedRecord](dynamodb-flagged-moderation-image-record.png)
 
 
 **Unsupported Image Format Validation**
@@ -178,7 +178,7 @@ This reduced the risk of accepting unintended file types into the media intake p
 
 *The unsupported PDF format was rejected, and the API did not authorize the upload*
 
-![UnsupportedImageUpload](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation/unsupported-format-pdf-image-test.png)
+![UnsupportedImageUpload](unsupported-format-pdf-image-test.png)
 
 
 
