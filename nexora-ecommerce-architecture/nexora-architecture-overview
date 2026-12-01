@@ -30,4 +30,3 @@
  │       DynamoDB: NexoracommerceDB (PK / SK)          │
  └─────────────────────────────────────────────────────┘
 
- Secrets Manager / SSM  ──►  read at runtime by Lambdas
