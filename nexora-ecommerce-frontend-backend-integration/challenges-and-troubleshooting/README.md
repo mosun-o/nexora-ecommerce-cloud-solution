@@ -11,11 +11,11 @@ During frontend-to-backend integration, I encountered CORS errors that prevented
 
 The issue was particularly noticeable during requests to the `/upload-url` endpoint.
 
-![frontend-application-order-upload-error](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/frontend-application-order-upload-error.png)
+![frontend-application-order-upload-error](frontend-application-order-upload-error.png)
 
-![frontend-application-image-upload-error](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/frontend-application-image-upload-error.png)
+![frontend-application-image-upload-error](frontend-application-image-upload-error.png)
 
-![CORS-errors](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/CORS-errors.png)
+![CORS-errors](CORS-errors.png)
 
 Although the API endpoint was deployed, the browser reported cross-origin request errors. Further investigation revealed that the upload URL resource had duplicate CORS response headers resulting from the way CORS was configured across the API Gateway and Lambda response handling.
 
@@ -23,15 +23,15 @@ Although the API endpoint was deployed, the browser reported cross-origin reques
 
 Rather than relying solely on the API response from cURL, I used the browser's Developer Tools to investigate the issue in the actual frontend environment.
 
-![dev-tool-upload-error](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/frontend-dev-tool-upload-error-inspection.png)
+![dev-tool-upload-error](frontend-dev-tool-upload-error-inspection.png)
 
 I carried out the following checks:
 
 **Console panel**
 
-![dev-tool-network-error](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/frontend-dev-tool-network-error-inspection.png)
+![dev-tool-network-error](frontend-dev-tool-network-error-inspection.png)
 
-![dev-tool-network-order](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/frontend-dev-tool-network-order-inspection.png)
+![dev-tool-network-order](frontend-dev-tool-network-order-inspection.png)
 
 - I opened the browser Developer Tools and inspected the Console panel while reproducing the image upload request.
 
@@ -71,7 +71,7 @@ I specifically checked:
 
 The investigation identified duplicate CORS response headers in the upload URL response configuration. This indicated that the CORS headers were being added in more than one response-handling location.
 
-![duplicate-cors-response](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/challenges-and-troubleshooting/duplicate-CORS-response-headers.png)
+![duplicate-cors-response](duplicate-CORS-response-headers.png)
 
 ### Resolution
 
