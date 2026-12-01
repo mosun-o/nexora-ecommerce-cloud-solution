@@ -183,7 +183,8 @@ The function receives image metadata through the `POST /upload-url` endpoint exp
 | UPLOAD_BUCKET | `nexora-media-intake-mosun-o` | 
 | UPLOAD_PREFIX | uploads/
 
-![Generate-Presigned-URLLambda-Environment-Variable](media-upload-lambda-functions/presigned-url-lambda-environment-variable.png)
+
+![Generate-Presigned-URLLambda-Environment-Variable](media-upload-lambda-functions/generate-presigned-url-lambda-environment-variable.png)
 
 **Lambda Integration Settings** : 
 
