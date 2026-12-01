@@ -26,9 +26,9 @@ Order ID: ORD-0316298C4810
 
 Submission result: Order submitted successfully! 
 
-![frontend-order-submission](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/frontend-order-submission-with-customer-id.png)
+![frontend-order-submission](frontend-order-submission-with-customer-id.png)
 
-![ORD-0316298C4810-created](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/order-received-with-ORD-0316298C4810.png)
+![ORD-0316298C4810-created](order-received-with-ORD-0316298C4810.png)
 
 
 
@@ -43,7 +43,7 @@ After successfully writing the order record, the function published an order eve
 *The successful execution confirmed that the frontend request reached the backend processing function and that the initial database persistence and event publication operations were completed*
 
 
-![ORD-0316298C4810OrderingestionExecution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-orderingestion-lamba-execution.png)
+![ORD-0316298C4810OrderingestionExecution](ORD-0316298C4810-orderingestion-lamba-execution.png)
 
 
 
@@ -54,8 +54,7 @@ I inspected the `NexoraCommerceDB` DynamoDB table to verify that the submitted o
 *The presence of the order record confirmed that the initial database write operation was successful and that the submitted order was available for subsequent processing*
 
 
-
-![ORD-0316298C4810-persisted-in-dynamodb](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-persisted-in-dynamodb.png)
+![ORD-0316298C4810-persisted-in-dynamodb](ORD-0316298C4810-persisted-in-dynamodb.png)
 
 
 
@@ -70,7 +69,7 @@ The worker successfully transitioned the order status from `PENDING` to `PROCESS
 *This confirmed that the SNS-to-SQS event delivery mechanism was functioning and that the fulfillment worker could consume the event and update the original order record in DynamoDB*
 
 
-![ORD-0316298C4810-fulfillment-lambda-execution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-fulfillment-lambda-execution.png)
+![ORD-0316298C4810-fulfillment-lambda-execution](ORD-0316298C4810-fulfillment-lambda-execution.png)
 
 
 
@@ -85,10 +84,10 @@ I inspected the analytics table and confirmed that the record associated with **
 *This validated the independent analytics processing path and confirmed that order events could be consumed and processed without coupling analytics operations to the fulfillment workflow*
 
 
-![ORD-0316298C4810-analytics-lamba-execution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-analytics-lamba-execution.png)
+![ORD-0316298C4810-analytics-lamba-execution](ORD-0316298C4810-analytics-lamba-execution.png)
 
 
-![ORD-0316298C4810-analytics-dynamodb-record](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-analytics-dynamodb-record.png)
+![ORD-0316298C4810-analytics-dynamodb-record](ORD-0316298C4810-analytics-dynamodb-record.png)
 
 
 **`NotificationWorkerLambda` Execution**
@@ -99,7 +98,7 @@ The function successfully processed the event and recorded the order notificatio
 
 *The execution confirmed that the notification processing path was successfully integrated into the event-driven architecture. The notification worker was responsible for processing the notification event; this test did not establish actual email or SMS delivery.*
 
-![ORD-0316298C4810-notification-lambda-execution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/ORD-0316298C4810-notification-lambda-execution.png)
+![ORD-0316298C4810-notification-lambda-execution](ORD-0316298C4810-notification-lambda-execution.png)
 
 
 #### Order Management Integration Test Outcome
@@ -128,7 +127,7 @@ The application successfully initiated the upload workflow and displayed a succe
 
 **Image uploaded successfully! S3 Object: uploads/424aca58-99cd-4b86-97c6-397a2f8266de.jpg Image processing is now pending**
 
-![image-upload-via-cloudfront](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/frontend-application-image-upload-via-cloudfront.png)
+![image-upload-via-cloudfront](frontend-application-image-upload-via-cloudfront.png)
 
 
 **`GeneratePresignedURL` Lambda Execution**
@@ -139,7 +138,7 @@ The function generated the URL with the required object key and upload parameter
 
 I verified the Lambda execution through Amazon CloudWatch Logs and confirmed that the presigned URL was successfully generated.
 
-![generatepresignedurl-lamba-execution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/image-424aca58-generatepresignedurl-lamba-execution.png)
+![generatepresignedurl-lamba-execution](image-424aca58-generatepresignedurl-lamba-execution.png)
 
 
 
@@ -152,7 +151,7 @@ I inspected the S3 bucket and verified that the uploaded image object was presen
 *This confirmed that the presigned URL provided the required upload authorization and that the frontend could transfer the image directly to S3 without routing the image file through API Gateway or Lambda*
 
 
-![image-424aca58-s3-object-upload](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/image-424aca58-successful-s3-object-upload.png)
+![image-424aca58-s3-object-upload](image-424aca58-successful-s3-object-upload.png)
 
 **ProcessImageLambda Execution and Image Inspection**
 
@@ -168,7 +167,7 @@ The function evaluated the moderation findings against the configured moderation
 
 I verified the Lambda execution through Amazon CloudWatch Logs to confirm that the uploaded image was successfully received and processed.
 
-![image-424aca58-processimage-lambda-execution](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/image-424aca58-processimage-lambda-execution.png)
+![image-424aca58-processimage-lambda-execution](image-424aca58-processimage-lambda-execution.png)
 
 
 **Image Inspection Record Persisted in DynamoDB**
@@ -178,7 +177,7 @@ After processing the uploaded image, `ProcessImageLambda` stored the inspection 
 *The record provided the inspection outcome and associated processing information, confirming that the image processing workflow had completed its database persistence operation*
 
 
-![image-424aca58-dynamodb-record](nexora-ecommerce-cloud-solution/nexora-ecommerce-frontend-backend-integration/frontend-backend-integration-testing-and-validation/image-424aca58-dynamodb-record.png)
+![image-424aca58-dynamodb-record](image-424aca58-dynamodb-record.png)
 
 
 #### Media Upload and Inspection Integration Test Outcome
