@@ -28,7 +28,7 @@ The policy provides the following permissions:
 
 When a Lambda function executes, its runtime logs are sent to its corresponding CloudWatch log group, provided the execution role has the required permissions
 
-![CloudWatch-Lambda-Log-Groups](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-cloudwatch-lambda-log-groups.png)
+![CloudWatch-Lambda-Log-Groups](nexora-ecommerce-cloudwatch/nexora-cloudwatch-lambda-log-groups.png)
 
 
 I used these log groups to review function execution activity, investigate runtime errors, and troubleshoot application behavior.
@@ -57,7 +57,7 @@ I separated this topic from the `NexoraOrderEvents` topic used by the order inge
 | Name | `NexoraMonitoringAlerts` |
 | Display name | Nexora Alerts | 
 
-![NexoraMonitoringSNS](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-topic/nexora-monitoring-sns-alerts.png)
+![NexoraMonitoringSNS](nexora-ecommerce-order-management/sns-topic/nexora-monitoring-sns-alerts.png)
 
 **Creating an Email Subscription**
 
@@ -69,9 +69,9 @@ To receive monitoring notifications through email, I created an email subscripti
 | Protocol | Email |
 | Endpoint | Configured email address
 
-![NexoraEmailAlerts](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/sns-topic/sns-alert-email-subscription.png)
+![NexoraEmailAlerts](nexora-ecommerce-order-management/sns-topic/sns-alert-email-subscription.png)
 
-![NexoraEmailAlertsNotification](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-monitoring-alert-email-notification.png)
+![NexoraEmailAlertsNotification](nexora-ecommerce-cloudwatch/nexora-monitoring-alert-email-notification.png)
 
 
 **Connecting CloudWatch Alarms to SNS**
@@ -105,7 +105,7 @@ The dashboard provides a centralized view of application invocation activity, ex
 | AWS Region | us-east-1 | 
 
 
-![NexoraDashboard](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-commerce-dashboard.png)
+![NexoraDashboard](nexora-ecommerce-cloudwatch/nexora-commerce-dashboard.png)
 
 
 I used the dashboard to organize the key metrics associated with the order processing and media processing workflows
@@ -206,7 +206,7 @@ A growing number of visible messages may indicate that downstream Lambda consume
 | Widget type | Line graph |
 
 
-![NexoraDashboardWidget](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-commerce-dashboard-widget.png)
+![NexoraDashboardWidget](nexora-ecommerce-cloudwatch/nexora-commerce-dashboard-widget.png)
 
 
 ## Configuring Amazon CloudWatch Alarms
@@ -258,7 +258,7 @@ This allows me to identify execution failures across both the order management a
 
 **How the alarm works:** If a Lambda function records at least one error during the five-minute evaluation period, its corresponding alarm enters the ALARM state.
 
-![LambdaFunctionErrorAlarms](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-lambda-errors.png)
+![LambdaFunctionErrorAlarms](nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-lambda-errors.png)
 
 
 
@@ -296,7 +296,7 @@ I selected the Throttles metric because it provides visibility into throttled in
 
 **How the alarm works:** If a Lambda function records at least one throttled invocation during the five-minute evaluation period, its corresponding alarm enters the ALARM state.
 
-![LambdaFunctionThrottlingAlarms](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-lambda-throttles.png)
+![LambdaFunctionThrottlingAlarms](nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-lambda-throttles.png)
 
 
 ### SQS Dead-Letter Queue (DLQ) Backlog Alarms
@@ -335,7 +335,7 @@ These alarms help me identify failed processing operations and determine when me
 **How the alarm works**: When at least one visible message is detected in a monitored DLQ during the evaluation period, its corresponding alarm enters the ALARM state.
 
 
-![SQSDLQAlarms](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-dlq-alarm.png)
+![SQSDLQAlarms](nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-dlq-alarm.png)
 
 
 ### SQS Main Queue Backlog Alarms
@@ -374,7 +374,7 @@ I configured a threshold of more than 50 visible messages to identify significan
 
 This allows me to identify which processing queue is accumulating messages and investigate the associated worker function or downstream processing dependency.
 
-![SQSMainQueueBacklogAlarms](nexora-ecommerce-cloud-solution/nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-queue-backlog.png)
+![SQSMainQueueBacklogAlarms](nexora-ecommerce-cloudwatch/nexora-ecommerce-cloudwatch-queue-backlog.png)
 
 
 ## CloudWatch Alarm States
