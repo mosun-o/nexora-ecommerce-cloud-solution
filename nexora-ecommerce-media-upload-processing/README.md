@@ -94,7 +94,7 @@ I provisioned an Amazon API Gateway REST API `NexoraCommerceAPI` to expose the m
 | Endpoint type | Regional | 
 | Deployment stage | `dev` | 
 
-![Nexora-Ecommerce-API-GAteway](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/api-gateway/api-gateway-post-option-methods.png)
+![Nexora-Ecommerce-API-GAteway](api-gateway/api-gateway-post-option-methods.png)
 
 
 *POST Method Configuration: this handles upload authorization requests and integrates with `GeneratePresignedURLLambda`* 
@@ -110,7 +110,7 @@ I provisioned an Amazon API Gateway REST API `NexoraCommerceAPI` to expose the m
 | Supported image formats | JPEG and PNG | 
 | Presigned URL expiry | 5 minutes
 
-![API-GATEWAY-POST-METHOD](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/api-gateway/api-gateway-post-method.png)
+![API-GATEWAY-POST-METHOD](api-gateway/api-gateway-post-method.png)
 
 *OPTIONS Method Configuration (CORS): this handles CORS preflight requests, allowing the CloudFront frontend to communicate with the API endpoint.*
 
@@ -124,12 +124,12 @@ I provisioned an Amazon API Gateway REST API `NexoraCommerceAPI` to expose the m
 | Access-Control-Allow-Methods | `OPTIONS,POST` | 
 | Access-Control-Allow-Headers | Content-Type | 
 
-![API-GATEWAY-OPTIONS-METHOD](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/api-gateway/api-gateway-options-method.png)
+![API-GATEWAY-OPTIONS-METHOD](api-gateway/api-gateway-options-method.png)
 
 
 **API Deployment and Stage:** Deploy API -> Deployment stage: `dev`
 
-![API-GATEWAY-STAGES](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/api-gateway/api-gateway-stages.png)
+![API-GATEWAY-STAGES](api-gateway/api-gateway-stages.png)
 
 
 **How the Integration Works**
@@ -149,7 +149,7 @@ I provisioned an Amazon API Gateway REST API `NexoraCommerceAPI` to expose the m
 
 **Lambda Resource-Based Policy**: authorizes API Gateway to invoke `GeneratePresignedURLLambda`
 
-[GeneratePresignedURL-Lambda-Resource-Based-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/generate-presigned-url-lambda-resource-based-policy.json)
+[GeneratePresignedURL-Lambda-Resource-Based-Policy](media-upload-iam-policies/generate-presigned-url-lambda-resource-based-policy.json)
 
 
 
@@ -159,7 +159,7 @@ I provisioned `GeneratePresignedURLLambda` to generate temporary Amazon S3 presi
 
 The function receives image metadata through the `POST /upload-url` endpoint exposed by `NexoraCommerceAPI`. It validates the requested filename and content type, generates a presigned S3 PUT URL, and returns the upload URL and corresponding S3 object key to the frontend.
 
-[Generate-PresignedURL-Lambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/generate-presigned-url-lambda.py)
+[Generate-PresignedURL-Lambda](media-upload-lambda-functions/generate-presigned-url-lambda.py)
 
 **Lambda Function Provisioning and Configuration**
 
@@ -171,7 +171,7 @@ The function receives image metadata through the `POST /upload-url` endpoint exp
 | Handler | lambda_function.lambda_handler | 
 | Execution role | `NexoraPresignedURLRole` | 
 
-![Generate-PresignedURL-Lambda-Function-Overview](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/generate-presigned-url-lambda-function-overview.png)
+![Generate-PresignedURL-Lambda-Function-Overview](media-upload-lambda-functions/generate-presigned-url-lambda-function-overview.png)
 
 
 **Environment Variables**: 
@@ -183,7 +183,7 @@ The function receives image metadata through the `POST /upload-url` endpoint exp
 | UPLOAD_BUCKET | `nexora-media-intake-mosun-o` | 
 | UPLOAD_PREFIX | uploads/
 
-![Generate-Presigned-URLLambda-Environment-Variable](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/presigned-url-lambda-environment-variable.png)
+![Generate-Presigned-URLLambda-Environment-Variable](media-upload-lambda-functions/presigned-url-lambda-environment-variable.png)
 
 **Lambda Integration Settings** : 
 
@@ -204,16 +204,16 @@ The function receives image metadata through the `POST /upload-url` endpoint exp
 | Authorization | NONE | 
 
 
-![Generate-PresignedURL-Lambda-APIGateway-Trigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/generate-presigned-url-lambda-api-gateway-trigger.png)
+![Generate-PresignedURL-Lambda-APIGateway-Trigger](media-upload-lambda-functions/generate-presigned-url-lambda-api-gateway-trigger.png)
 
 
 **IAM Execution Role and Permissions**
 
 `NexoraPresignedURLRole` is the  IAM execution role assumed by `GeneratePresignedURLLambda` to provide the AWS permissions required by the function to generate presigned S3 upload URLs and write execution logs to Amazon CloudWatch.
 
-![Nexora-Presigned-URL-Role](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-roles/nexora-presigned-url-role.png)
+![Nexora-Presigned-URL-Role](media-upload-iam-roles/nexora-presigned-url-role.png)
 
-![Generate-Presigned-URL-Lambda-Permissions](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/generate-presigned-url-lambda-permissions.png)
+![Generate-Presigned-URL-Lambda-Permissions](media-upload-lambda-functions/generate-presigned-url-lambda-permissions.png)
 
 
 *The role has the following policies:*
@@ -222,7 +222,7 @@ The function receives image metadata through the `POST /upload-url` endpoint exp
 
 `NexoraS3PresignedUploadPolicy` (Customer managed): this grants the Lambda execution role permission to perform the S3 `PutObject` operation on the designated media upload location.The policy restricts access to the `uploads/` prefix within the Nexora media intake bucket:
 
-[Nexora-S3-Presigned-Upload-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/media-presigned-url-inline-policy.json)
+[Nexora-S3-Presigned-Upload-Policy](media-upload-iam-policies/media-presigned-url-inline-policy.json)
 
 
 
@@ -252,7 +252,7 @@ I designated the `uploads/` prefix as the storage location for incoming images. 
 | Static website hosting | Disabled | 
 
 
-![Nexora-MediaIntake-S3-Bucket](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-S3-bucket/nexora-media-intake-S3-bucket.png)
+![Nexora-MediaIntake-S3-Bucket](media-upload-S3-bucket/nexora-media-intake-S3-bucket.png)
 
 
 
@@ -313,14 +313,14 @@ I designated the `uploads/` prefix as the storage location for incoming images. 
 | Destination type | Lambda function | 
 | Destination | `ProcessImageLambda` | 
 
-![S3-Bucket-JPG-PNG-Event-Notifications](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-S3-bucket/nexora-image-upload-s3-event-notifications.png)
+![S3-Bucket-JPG-PNG-Event-Notifications](media-upload-S3-bucket/nexora-image-upload-s3-event-notifications.png)
 
 
 **Lambda Resource-Based Permission for S3 Invocation**
 
 *I configured a resource-based permission on `ProcessImageLambda` to authorize S3 to invoke the function when a qualifying object creation event occurs in the Nexora media intake bucket*
 
-[S3-ProcessImage-Lambda-Resource-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/s3-process-image-lambda-resource-based-policy.json)
+[S3-ProcessImage-Lambda-Resource-Policy](media-upload-iam-policies/s3-process-image-lambda-resource-based-policy.json)
 
 
 **S3 Bucket Integration with the Media Upload Workflow**
@@ -340,7 +340,7 @@ The integration operates as follows:
 
 *This integration separates image storage from image processing, allowing S3 to initiate downstream processing automatically whenever a qualifying image is uploaded*
 
-![ProcessImage-Lambda-Function-S3-Trigger](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/process-image-lambda-function-s3-triggers.png)
+![ProcessImage-Lambda-Function-S3-Trigger](media-upload-lambda-functions/process-image-lambda-function-s3-triggers.png)
 
 
 
@@ -352,7 +352,7 @@ The function is triggered by S3 object creation events and uses Amazon Rekogniti
 
 Based on the moderation results and the configured confidence threshold, the function determines whether an image should be approved or flagged. It then stores the inspection results and processing status in Amazon DynamoDB.
 
-[ProcessImageLambda](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/process-image-lambda.py)
+[ProcessImageLambda](media-upload-lambda-functions/process-image-lambda.py)
 
 
 **Function Creation and Runtime Configuration**
@@ -365,7 +365,7 @@ Based on the moderation results and the configured confidence threshold, the fun
 | Handler | lambda_function.lambda_handler | 
 | Execution role | `NexoraImageProcessingRole` | 
 
-![ProcessImageLambdaFunctionOverview](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/process-image-lambda-function-overview.png)
+![ProcessImageLambdaFunctionOverview](media-upload-lambda-functions/process-image-lambda-function-overview.png)
 
 
 **Environment Variables**
@@ -377,17 +377,17 @@ Based on the moderation results and the configured confidence threshold, the fun
 | `TABLE_NAME` | `NexoraCommerceDB` | 
 | `MODERATION_THRESHOLD` | `75` |
 
-![ProcessImageLambdaFunctionEnvironmentVariable](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/process-image-lambda-function-environment-variable.png)
+![ProcessImageLambdaFunctionEnvironmentVariable](media-upload-lambda-functions/process-image-lambda-function-environment-variable.png)
 
 
 **IAM Execution Role and Permissions**
 
 I assigned the `NexoraImageProcessingRole` execution role to `ProcessImageLambda` to control its access to the AWS resources required for image inspection and processing. The role's trust relationship allows the AWS Lambda service (lambda.amazonaws.com) to assume the role and obtain temporary credentials during function execution.
 
-![ProcessImage-Lambda-Role](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-roles/process-image-lambda-role.png)
+![ProcessImage-Lambda-Role](media-upload-iam-roles/process-image-lambda-role.png)
 
 
-![ProcessImage-Lambda-Role-Permission](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-lambda-functions/process-image-lambda-permissions.png)
+![ProcessImage-Lambda-Role-Permission](media-upload-lambda-functions/process-image-lambda-permissions.png)
 
 
 *The role uses the following permissions policies:*
@@ -397,19 +397,19 @@ I assigned the `NexoraImageProcessingRole` execution role to `ProcessImageLambda
 
 `NexoraImageProcessingPolicy` (Customer Inline policy): Grants the function permissions to retrieve uploaded images from the S3 media intake bucket and invoke the required Amazon Rekognition image-analysis operations.
 
-[ImageProcessing-Permissions-Inline-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/image-processing-permissions-inline-policy.json)
+[ImageProcessing-Permissions-Inline-Policy](media-upload-iam-policies/image-processing-permissions-inline-policy.json)
 
 
 `ProcessImageLambdaAccessPolicy` (Customer Inline policy): Grants the function the required Amazon DynamoDB permissions to store or update image inspection records in the `NexoraCommerceDB` table.
 
-[ProcessImage-Lambda-Dynamodb-Inline-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/process-image-lambda-dynamodb-inline-policy.json)
+[ProcessImage-Lambda-Dynamodb-Inline-Policy](media-upload-iam-policies/process-image-lambda-dynamodb-inline-policy.json)
 
 
 **Lambda Resource-Based Invocation Permission**
 
 *In addition to the execution role, I configured a resource-based permission on `ProcessImageLambda` to allow S3 to invoke the function. The permission authorizes the S3 service principal `(s3.amazonaws.com)` to perform the `lambda:InvokeFunction` action.
 
-[ProcessImage-Lambda-Resource-Based-Policy](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-iam-policies/process-image-lambda-resource-based-policy.json)
+[ProcessImage-Lambda-Resource-Based-Policy](media-upload-iam-policies/process-image-lambda-resource-based-policy.json)
 
 
 **Lambda Implementation and Image Processing Logic**
@@ -447,4 +447,4 @@ The tests included:
 
 The tests confirmed that the S3 event integration, Rekognition image inspection and DynamoDB result storage were working as expected.
 
-[media-upload-processing-backend-testing-and-validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-media-upload-processing/media-upload-processing-backend-testing-and-validation)
+[media-upload-processing-backend-testing-and-validation](media-upload-processing-backend-testing-and-validation)
