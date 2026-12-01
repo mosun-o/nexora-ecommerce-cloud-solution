@@ -639,4 +639,4 @@ I divided the testing into two phases:
 
 **Simulated processing failure and message recovery**: Validating failure handling, Dead-Letter Queue (DLQ) isolation, CloudWatch alerting, and message recovery through DLQ redrive.
 
-[End-to-End-integration-Testing-and-Validation](nexora-ecommerce-cloud-solution/nexora-ecommerce-order-management/order-management-backend-testing-and-validation)
+[End-to-End-integration-Testing-and-Validation](nexora-ecommerce-order-management/order-management-backend-testing-and-validation)
